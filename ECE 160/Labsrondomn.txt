@@ -1,0 +1,79 @@
+// Ben Randall
+// 2-6-23
+// nrandom
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Dynamic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Xml.Linq;
+
+namespace nrandom
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int i;
+            int getSeed;
+            int Maximum;
+            int Minimum;
+
+            getSeed = GetInteger("Enter seed: ", 0, 2147483647, "?Value must be be an integer", "?Value must be between 0 and 2,147,483,647");
+
+            do
+            {
+                i = GetInteger("Number of values to print (0 to quit): ", 0, 2147483647, "?Value must be be an integer", "?Value must be between 1 and 2,147,483,647");
+                
+                if (i == 0)
+                {
+                    Console.WriteLine("Thank you for using my program!");
+                    Environment.Exit(0);
+                }
+
+                Minimum = GetInteger("Minimum: ", 1, 2147483647, "?Value must be be an integer", "?Value must be between 1 and 2,147,483,647");
+
+                Maximum = GetInteger("Maximum: ", Minimum, 2147483647, "?Value must be be an integer", "?Value must be between " + Minimum + " and 2,147,483,647");
+
+                Console.WriteLine("Values: ");
+
+                Random rnd = new Random(getSeed);
+
+                for (int j = 0; j != i; j++) 
+                {
+                    int x = rnd.Next(Minimum, Maximum);
+                    Console.Write("{0} ", x);
+                }
+                Console.Write("\n");
+            } while (i > 0);
+            
+           
+        }
+        static int GetInteger(string prompt, int lo,int hi,string errorNotInt, string errorRange) 
+        { 
+        int result;
+        string userInput;
+        bool OKInt = false, OKRange = false;
+            do
+            {
+                Console.WriteLine("{0}", prompt);
+                userInput = Console.ReadLine();
+                OKInt = Int32.TryParse(userInput, out result);
+                if (OKInt)
+                {
+                    OKRange = lo <= result && result <= hi;
+                    if (!OKRange) Console.WriteLine(errorRange);
+                }
+                else
+                {
+                    Console.WriteLine(errorNotInt);
+                }
+            } while (!OKRange || !OKInt) ;
+            return result;
+            }
+    }
+}
